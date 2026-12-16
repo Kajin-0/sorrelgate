@@ -4,7 +4,7 @@
 
 **Mac-native, local-first AI assistant for California real estate transaction coordinators.**
 
-> **Current test build:** **Beta 0.1.2, unsigned**, for **macOS Ventura 13.0+**, Apple Silicon **and Intel**. [Exact-source macOS CI #45235033999](https://github.com/Kajin-0/sorrelgate/actions/runs/45235033999) passed **63/63 core tests**, **7 distribution sanitizer tests**, native universal build, macOS 13.0 minimum-version checks in both architectures, synthetic PDFKit/ZIP integrity. Download the single `Sorrelgate-0.1.2-Ventura-Standalone-Mac-Test` Actions artifact and extract the inner ZIP. Tester-facing kit includes Finder instructions and fictional files only; no source/build dependencies. **Actual macOS 13.7.8 launch and human usability remain UNVERIFIED.** It is not notarized, an LLM operator does not yet exist, and commercial release remains NO-GO.
+> **Beta 0.1.2** targets macOS Ventura 13.0 and newer on both Intel and Apple Silicon. See [current verification](docs/STATUS.md) and the [internal Finder pilot guide](docs/FREE_MAC_TESTER_HANDOFF.md). The packaged app has no Developer ID or notarization. A human trial on Ventura 13.7.8 remains pending. This build has no integrated LLM operator.
 
 Sorrelgate helps a nontechnical transaction coordinator organize signed PDFs, track office-specific tasks, identify potential missing paperwork or contradictory information, draft communications, and export a reviewable transaction package. The application is designed to be operated either through simple native Mac controls **or** through natural-language requests that invoke the same guarded backend actions.
 
@@ -41,7 +41,7 @@ Milestones are tracked in [issues #1–#7](https://github.com/Kajin-0/sorrelgate
 
 GitHub Actions automatically runs \`swift test --parallel\` and builds the native Mac app on \`macos-26\` whenever \`main\` or a \`feature/**\` branch is pushed. See [CI](.github/workflows/macos-ci.yml) and [Actions runs](https://github.com/Kajin-0/sorrelgate/actions).
 
-The source of the native Xcode project is [\`project.yml\`](project.yml), generated with XcodeGen (MIT; developer-only). On a developer Mac: \`brew install xcodegen\`, \`xcodegen generate\`, then open \`Sorrelgate.xcodeproj\`. Customers never install developer tools. Artifacts from CI are **unsigned development builds**, not customer releases.
+The source of the native Xcode project is [\`project.yml\`](project.yml), generated with XcodeGen (MIT; developer-only). On a developer Mac: \`brew install xcodegen\`, \`xcodegen generate\`, then open \`Sorrelgate.xcodeproj\`. Customers never install developer tools. The pilot uses an ad hoc integrity signature after packaging edits. Commercial distribution requires Developer ID signing and notarization.
 
 ## $0 early MVP and assisted Mac pilot
 
@@ -49,7 +49,7 @@ No Apple membership or paid API is required during current testing. When the rea
 
 ## No local Mac: testing and first external beta
 
-The owner currently has **no Mac**. Continue active implementation using GitHub Actions macOS runners and synthetic fixtures, while deferring hands-on UI and on-device model verification until a Mac tester can receive a build. An unsigned CI archive is **not** a normal nontechnical installation package. For the first low-friction external beta, prepare a signed and notarized build (or an eligible TestFlight distribution) when developer-account credentials are available. See [`docs/REMOTE_TEST_STRATEGY.md`](docs/REMOTE_TEST_STRATEGY.md). Do not pause M1–M5 work solely to await hardware access.
+The owner currently has **no Mac**. Continue active implementation using GitHub Actions macOS runners and synthetic fixtures, while deferring hands-on UI and on-device model verification until a Mac tester can receive a build. Gatekeeper can still block the privately supplied pilot. For the first low-friction external beta, prepare a signed and notarized build (or an eligible TestFlight distribution) when developer-account credentials are available. See [`docs/REMOTE_TEST_STRATEGY.md`](docs/REMOTE_TEST_STRATEGY.md). Do not pause M1–M5 work solely to await hardware access.
 
 ## First coding goal — milestone M0/M1
 

@@ -3,7 +3,7 @@
 **Decision:** 2026-11-21T04:54:03.882Z (UTC). Owner has no Mac. No further request for owner-side Mac testing should block engineering.
 
 ## What we CAN validate continuously
-- GitHub Actions on macOS Apple Silicon: Swift compilation, package tests, database migrations, synthetic PDF import and OCR comparisons, export checks, hash preservation, error handling, action dispatcher permissions.
+- Use a supported Xcode host for Swift tests and the universal Release build. Check the macOS 13.0 deployment target for Intel (x86_64) and Apple Silicon (arm64). Exercise database migrations, synthetic PDF import, OCR, export, hash preservation, error handling and action permissions.
 - With suitable CI automation: process launch, cold-start database setup, clean restart, deterministic functional smoke scenarios, screenshots or UI tests **only if reliable in the hosted runner**.
 - Replay synthetic transactions, including unreadable PDFs, duplicates, cancelled imports, malformed fields, and prompt-injection samples. Confirm changes through SQLite records and file hashes.
 - Record runner image, Xcode/Swift versions, GitHub run links, test counts, pass/fail and known blind spots.
@@ -13,13 +13,14 @@
 - First-install Gatekeeper behavior on a customer's Mac, VoiceOver/keyboard ergonomics, actual target-model performance, and end-to-end on-device Apple Foundation Models behavior without an eligible device/model runtime.
 - Real TC workflow utility. All of these are **PENDING EXTERNAL MAC PILOT** until tested, not "passed" or "not needed."
 
-## $0 Codex-assisted local Mac pilot
-For the initial test, **do not purchase Apple Developer membership or any other service**. With tester permission, Codex on the external Mac may install free Xcode/XcodeGen, clone Sorrelgate, compile from source and open the local development app. The end user should not type terminal commands. This is an assisted pilot, not the final one-click installer; never disable system-wide Mac security. Full setup/test instructions: [FREE_MAC_TESTER_HANDOFF.md](FREE_MAC_TESTER_HANDOFF.md).
+## $0 Ventura pilot
+
+The first human pilot on **macOS 13.7.8 remains pending**. Follow the [internal handoff guide](FREE_MAC_TESTER_HANDOFF.md). The tester uses Finder to open the prebuilt, source-free Beta 0.1.2 Release kit. Keep all development tools on the build host. Do not purchase services or disable security protections.
 
 ## Later commercial self-service delivery (deferred)
 1. Finish an actually useful MVP vertical slice: create transaction, select files, OCR scanned PDFs, link documents to checklist, preserve originals, export review package. Favor synthetic documents for initial use.
 2. Prepare a distinct TESTER release configuration with versioned installer and clear first-run instructions.
-3. **Only for later commercial self-service distribution:** Developer ID code-signed and Apple-notarized build, or supported App Store route. Apple membership costs and credentials are deferred until the user approves. A free Codex-assisted local build is sufficient for the initial supervised tester.
+3. **Only for later commercial self-service distribution:** Developer ID code-signed and Apple-notarized build, or supported App Store route. Apple membership costs and credentials are deferred until the user approves.
 4. Do not send an unsigned GitHub Actions build as a routine one-click install to a nontechnical TC; Gatekeeper may block. Never direct them to disable system-wide Mac security.
 5. Give the tester a short five-minute onboarding guide and a small synthetic sample transaction. Ask them to open, import, inspect, export, quit/relaunch, and report confusing screens.
 6. Gather results via version number, Mac model, macOS version, pass/fail tasks, redacted screenshots and opt-in sanitized diagnostics. Keep real client PDFs, signatures and financial information out of public GitHub issues.
@@ -28,8 +29,7 @@ For the initial test, **do not purchase Apple Developer membership or any other 
 ## Explicit quality/status nomenclature
 - **CI passed:** specific hosted automated tests were executed successfully.
 - **App compiled:** Xcode produced .app; no claim it was manually opened.
-- **Unsigned artifact:** developer ZIP for controlled testing only, **not** the product install.
-- **Assisted pilot ready:** authorized Codex/developer builds locally on tester Mac with free Xcode; requires hands-on verification, not paid signing.
+- **Assisted pilot ready** means the standalone Release ZIP passed the required package checks. It lacks Developer ID signing and notarization. The pilot still requires observed launch and workflow results on the target Mac.
 - **Self-service tester ready:** signed/notarized build or eligible alternative and clean install; deferred until commercial phase.
 - **Human verified:** real Mac user executed named tasks on target hardware and reported outcomes.
 - **Sellable:** all release gates, including usability, privacy, licensing and authorized TC pilot, have passed.

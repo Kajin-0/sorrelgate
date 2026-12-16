@@ -12,7 +12,7 @@ INSTALL THE APP
    your Applications folder. Do not overwrite a previous version without
    choosing to replace it intentionally.
 3. Double-click Sorrelgate in Applications to try opening it.
-4. This early test app is NOT signed or notarized by Apple.
+4. This test app has no Apple Developer ID or Apple notarization.
    If macOS reports it cannot verify the developer, only if you trust
    the privately supplied app and wish to proceed: open Apple menu >
    System Settings > Privacy & Security, find the blocked Sorrelgate
@@ -25,11 +25,14 @@ INSTALL THE APP
 
 TEST ONLY WITH THE INCLUDED FICTIONAL DOCUMENTS
 1. Create an Accepted Offer transaction at "123 Example Lane".
+   Keep the built-in starter and look for 12 tasks in Checklist.
 2. Import the three PDFs in "Sample Documents".
 3. Open Review and select "Find details in PDFs".
 4. Open an original source page to check suggested dates and prices.
+   Look for two different closing dates and two different prices.
    Mark one suggestion "Not sure".
-5. Open Documents to inspect a PDF and Checklist to finish one task.
+5. In Documents, inspect a PDF. In Checklist, link it to a task
+   and mark the task complete.
 6. Export to a new folder. Quit and reopen Sorrelgate to check that
    the transaction, documents and decisions remain saved.
 7. Record what succeeded or failed in "TEST RESULTS.txt".

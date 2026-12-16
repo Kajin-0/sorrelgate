@@ -10,7 +10,7 @@ The dominant remaining risk is not another 7-token OCR regression or one more op
 
 ## 1. One north-star workflow (freeze the scope)
 
-On one supported Apple-silicon Mac, a nontechnical seller-side transaction coordinator:
+The manual workflow targets Intel and Apple Silicon Macs running macOS Ventura 13.0 or newer. A nontechnical seller-side transaction coordinator completes these steps on one supported Mac.
 
 1. Selects an office and creates an **Accepted Offer** transaction, with that office's exact versioned checklist and no duplicate/orphan tasks.
 2. Imports **10–50 PDFs** (target stress: **50 PDFs / 300 pages**); originals are immutable and locally recoverable; digital and scanned pages retain extraction-method and source-page identity.

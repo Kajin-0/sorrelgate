@@ -36,8 +36,8 @@ jobs:
           cat "$RUNNER_TEMP/sorrelgate-m1-degraded.txt"
       - name: Generate native Xcode project
         run: xcodegen generate --spec project.yml
-      - name: Test customer-bundle reference scanner
-        run: python3 scripts/test_verify_customer_bundle.py
+      - name: Test distribution and Ventura checks
+        run: python3 -m unittest discover -s scripts -p 'test_verify_*.py' -v
       - name: Build release-configuration Mac app (unsigned, CI only)
         run: |
           xcodebuild \
@@ -52,15 +52,7 @@ jobs:
             'LD_RUNPATH_SEARCH_PATHS=@executable_path/../Frameworks @loader_path/../Frameworks' \
             build
       - name: Verify minimum Ventura deployment and universal executable
-        run: |
-          app=".build/DerivedData/Build/Products/Release/Sorrelgate.app"
-          /usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$app/Contents/Info.plist" | grep -Fx '13.0'
-          lipo "$app/Contents/MacOS/Sorrelgate" -verify_arch arm64 x86_64
-          for arch in arm64 x86_64; do
-            vtool -show-build -arch "$arch" "$app/Contents/MacOS/Sorrelgate"
-            vtool -show-build -arch "$arch" "$app/Contents/MacOS/Sorrelgate" | grep -Fq 'minos 13.0'
-          done
-          echo "VENTURA_13_UNIVERSAL_METADATA_PASS"
+        run: python3 scripts/verify_ventura_app.py .build/DerivedData/Build/Products/Release/Sorrelgate.app
       - name: Launch real app process on macOS 26 CI host (NOT Ventura)
         run: bash scripts/smoke_launch_macos.sh .build/DerivedData/Build/Products/Release/Sorrelgate.app
       - name: Assemble and audit source-free tester bundle
@@ -71,8 +63,10 @@ jobs:
         run: |
           mkdir -p .build/packaged-smoke
           ditto -x -k dist/Sorrelgate-0.1.2-Ventura-Standalone-Mac-Test.zip .build/packaged-smoke
-          bash scripts/smoke_launch_macos.sh .build/packaged-smoke/Sorrelgate-Standalone-Test/Sorrelgate.app
-      - name: Upload one standalone source-free tester ZIP (UNSIGNED)
+          app=".build/packaged-smoke/Sorrelgate-Standalone-Test/Sorrelgate.app"
+          codesign --verify --strict --all-architectures "$app"
+          bash scripts/smoke_launch_macos.sh "$app"
+      - name: Upload one standalone source-free tester ZIP (no Developer ID)
         uses: actions/upload-artifact@v4
         with:
           name: Sorrelgate-0.1.2-Ventura-Standalone-Mac-Test
@@ -81,8 +75,16 @@ jobs:
           retention-days: 14
 
   packaged-macos15-smoke:
-    name: Launch exact packaged app on macOS 15 (NOT Ventura)
-    runs-on: macos-15
+    name: Launch packaged app on macOS 15 (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
     needs: macos
     timeout-minutes: 15
     steps:
@@ -94,7 +96,9 @@ jobs:
       - name: Verify source-free ZIP launches on an older supported macOS host
         run: |
           sw_vers
-          uname -m
+          test "$(uname -m)" = "${{ matrix.arch }}"
           mkdir -p .build/packaged-smoke
           ditto -x -k .build/packaged-download/Sorrelgate-0.1.2-Ventura-Standalone-Mac-Test.zip .build/packaged-smoke
-          bash scripts/smoke_launch_macos.sh .build/packaged-smoke/Sorrelgate-Standalone-Test/Sorrelgate.app
+          app=".build/packaged-smoke/Sorrelgate-Standalone-Test/Sorrelgate.app"
+          codesign --verify --strict --all-architectures "$app"
+          bash scripts/smoke_launch_macos.sh "$app"

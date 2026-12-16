@@ -2,6 +2,8 @@
 
 **Policy:** Never silently reverse decisions. Append dated records with rationale, competing alternatives and outcome.
 
+**ADR-029 packaging update (2026-12-16T18:00:39Z).** Verify Ventura deployment on the extracted Release app because the packaging step edits the Mach-O after Xcode links it. Apply a free ad hoc signature to the staged copy after the last edit and verify both architectures after extraction. [Apple explains the post-link signature requirement](https://developer.apple.com/documentation/macos-release-notes/macos-big-sur-11_0_1-universal-apps-release-notes). This provides no verified publisher identity or notarization. Keep normal Gatekeeper checks and the physical Ventura pilot. CI must identify the launched copy and exercise the Intel and Apple Silicon builds.
+
 **ADR-029 verification update (2026-11-23T19:17:26.760Z):** [PR #27](https://github.com/Kajin-0/sorrelgate/pull/27) merged: both packaged and raw native apps launched on macOS26 CI; exact packaged ZIP also launched on macOS15; all 64 tests and sanitizer passed. **Gate unchanged:** actual macOS13 Ventura startup and full GUI pilot have not been performed and are mandatory before readiness. Do not equate deployment metadata or newer-host app launch with proven Ventura runtime. Signed/notarized distribution remains separate scope.
 
 **ADR-029 verification (2026-11-23T18:14:27.249Z):** [PR #26](https://github.com/Kajin-0/sorrelgate/pull/26) MERGED after source-exact CI #45235033999 success: macOS13 minimum, x86_64+arm64 executable, 63 XCTest, 7 scanner tests, PDFKit/ZIP security. User's actual Ventura device launch remains unverified and required; no macOS13 hosted runner or Mac desktop Codex fallback.

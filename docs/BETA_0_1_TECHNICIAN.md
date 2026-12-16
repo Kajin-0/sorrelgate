@@ -1,3 +1,5 @@
+ARCHIVED — Beta 0.1.1 is obsolete. Do not use or distribute. See FREE_MAC_TESTER_HANDOFF.md.
+
 # Sorrelgate Beta 0.1.1 — Mac technician / Codex setup
 
 **Goal:** Conduct the first free supervised usability test on an authorized
