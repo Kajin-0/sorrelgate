@@ -13,7 +13,7 @@ Use as a release gate ledger; check boxes only when implementation **and actual 
 ## Remote CI and external Mac beta preparation
 - [x] First macOS Actions runner build/test passed; no local Mac required
 - [ ] Expand automated macOS app-launch and fresh-restart smoke tests where feasible
-- [ ] First free assisted pilot: use Codex + free Xcode local build on tester's Mac. No paid Apple membership now.
+- [ ] Run the [free Finder pilot](FREE_MAC_TESTER_HANDOFF.md) on Ventura 13.7.8 using the prebuilt universal Release ZIP. No tester toolchain or paid membership is needed.
 - [ ] Later commercial self-serve release: signed/notarized installer only after user approves spending.
 - [ ] Obtain hands-on verification from external Mac tester; do not claim this based on CI
 

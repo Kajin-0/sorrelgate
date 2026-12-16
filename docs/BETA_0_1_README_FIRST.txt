@@ -1,3 +1,5 @@
+ARCHIVED — Beta 0.1.1 is obsolete. Do not use or distribute. See FREE_MAC_TESTER_HANDOFF.md.
+
 SORRELGATE BETA 0.1.1 - READ ME FIRST
 =====================================
 

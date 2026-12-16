@@ -10,6 +10,7 @@ guard CommandLine.arguments.count == 2 else {
 let folder = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
 let expectations: [(file: String, pages: Int, index: Int, line: String)] = [
     ("01-Accepted-Offer-Sample.pdf", 3, 1, "Acceptance Date: 2026-11-20"),
+    ("01-Accepted-Offer-Sample.pdf", 3, 1, "Purchase Price: $650,000.00"),
     ("01-Accepted-Offer-Sample.pdf", 3, 2, "Closing Date: 2026-12-21"),
     ("02-Conflicting-Facts-Sample.pdf", 2, 0, "Purchase Price: $675,000.00"),
     ("02-Conflicting-Facts-Sample.pdf", 2, 1, "Closing Date: 2026-12-28"),

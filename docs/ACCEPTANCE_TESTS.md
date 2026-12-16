@@ -4,7 +4,7 @@
 
 ## M0/M1 vertical-slice hard gate
 
-1. Build/run the native SwiftUI application on authorized Apple-silicon Mac.
+1. Build the universal app on a supported development host and verify macOS 13.0 as the minimum for arm64 and x86_64. Launch the packaged app through Finder on Ventura without developer tools. Record the actual OS and processor for each run. Keep untested combinations marked pending.
 2. Create a transaction, quit/relaunch and confirm persistence.
 3. Import 10 representative synthetic PDFs, mixing scans, digital text, duplicate, damaged and rotated pages; preserve original SHA-256 bytes.
 4. Run page-level text extraction + OCR fallback with progress/cancel/retry and no data corruption.

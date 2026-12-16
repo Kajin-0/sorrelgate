@@ -12,12 +12,7 @@ fi
 app="$1"
 version="0.1.2"
 /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Contents/Info.plist" | grep -Fx "$version"
-test -f "$app/Contents/MacOS/Sorrelgate"
-/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$app/Contents/Info.plist" | grep -Fx '13.0'
-lipo "$app/Contents/MacOS/Sorrelgate" -verify_arch arm64 x86_64
-for arch in arm64 x86_64; do
-  vtool -show-build -arch "$arch" "$app/Contents/MacOS/Sorrelgate" | grep -Fq 'minos 13.0'
-done
+python3 scripts/verify_ventura_app.py "$app"
 mkdir -p dist
 staging="$(mktemp -d -t SorrelgateStandalone)"
 trap 'rm -rf "$staging"' EXIT
@@ -49,6 +44,10 @@ done < <(
 # unsigned Release executable; never modify the source build in DerivedData.
 strip -S -x "$executable"
 
+# Seal the staged copy after the last Mach-O edit. Ad hoc signing provides
+# local integrity on Apple Silicon without Developer ID or notarization.
+codesign --force --sign - --timestamp=none "$bundle/Sorrelgate.app"
+
 python3 scripts/generate_beta_fixtures.py "$bundle/Sample Documents"
 swift scripts/verify_beta_fixtures.swift "$bundle/Sample Documents"
 cp docs/TESTER_START_HERE.txt "$bundle/START HERE.txt"
@@ -76,4 +75,11 @@ python3 scripts/verify_customer_bundle.py "$bundle"
 archive="dist/Sorrelgate-$version-Ventura-Standalone-Mac-Test.zip"
 ditto -c -k --keepParent "$bundle" "$archive"
 unzip -tq "$archive"
+# Validate the exact files a Finder extraction will receive.
+ditto -x -k "$archive" "$staging/unpacked"
+unpacked="$staging/unpacked/Sorrelgate-Standalone-Test"
+python3 scripts/verify_customer_bundle.py "$unpacked"
+python3 scripts/verify_ventura_app.py "$unpacked/Sorrelgate.app"
+codesign --verify --strict --all-architectures --verbose=2 "$unpacked/Sorrelgate.app"
+cmp "$executable" "$unpacked/Sorrelgate.app/Contents/MacOS/Sorrelgate"
 echo "STANDALONE_TEST_BUNDLE_PASS archive=$archive version=$version"

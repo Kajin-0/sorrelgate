@@ -1,5 +1,11 @@
 # Sorrelgate — Append-only timestamped change log
 
+## 2026-12-16T18:00:39Z — Ventura deployment and packaged launch checks
+
+- Audited the app and core against the existing macOS 13.0 target. Replaced the loose minos match with exact platform, version, executable, per-architecture override and starter-resource checks. Recheck the extracted archive after removing build paths, stripping and ad hoc signing.
+- Updated the CI launch script to check the requested app, newly launched process, native architecture, launch completion, five seconds of uptime and shutdown. Added a native Intel macOS 15 job alongside Apple Silicon. Updated pilot instructions, legacy warnings, project requirements and PDFKit fixture coverage.
+- On Linux x86_64, Python 3.12.16 passed all 13 distribution and compatibility tests. Both shell syntax checks, YAML parsing and whitespace checks passed. The new macOS jobs are pending. No actual Ventura session, Developer ID or notarization. See ADR-029 and STATUS.md.
+
 ## 2026-11-23T19:17:26.760Z — End-to-end transaction/packaged launch evidence VERIFIED; physical Ventura still pending
 - PR #27 squash `d0cb5d6479194e10727626f57096053c319c8aa2` merged after exact-head [CI #45245844145](https://github.com/Kajin-0/sorrelgate/actions/runs/45245844145) SUCCESS. 64/64 XCTest, including genuine PDFKit + SQLite synthetic accepted-offer entire journey, and seven sanitizer controls.
 - MacOS26.7.2 LaunchServices launched compiled app and packaged app; macOS15.8.2 launched same exact unsigned poststrip ZIP, each process alive ≥5 seconds. Universal 13.0 deployment for Intel and Apple Silicon; independent check of distributed ZIP SHA-256 `b5c8fc76df9e79b24e7b163a15436c0948ea8a858a66d664eae07289a52db75e`.

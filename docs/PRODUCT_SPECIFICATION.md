@@ -2,9 +2,10 @@
 
 **Version:** 1.0 (design baseline)  
 **Date:** 2026-11-20  
-**Status:** Design only — no application code or Mac build yet; product decisions are proposals until validated with a working California transaction coordinator.  
-**Primary platform:** macOS 26+, Apple silicon (M1 or newer).  
-**Deployment:** Direct, signed, notarized Mac download, distributed as a DMG.  
+**Design baseline.** See [current implementation status](STATUS.md) for verified features and pending tests.
+
+The manual workflow targets **macOS Ventura 13.0+** on Intel (x86_64) and Apple Silicon (arm64). The [first pilot](FREE_MAC_TESTER_HANDOFF.md) uses a prebuilt universal Release ZIP. Commercial distribution requires a signed, notarized DMG.
+
 **Commercial model:** One-time per-user license; proposed $149 launch / $249 retail.  
 **Distribution license:** Proprietary application using Apple system frameworks and audited commercially permissive dependencies; no GPL/AGPL in the shipped dependency graph.
 
@@ -428,9 +429,9 @@ Keep separate datasets for development and final held-out evaluation. Do not pre
 
 ## 14. Decisions frozen vs to validate
 
-**Frozen**: macOS native; Apple silicon first; local-first; offline manual workflow; SwiftUI/SWIFT; original file integrity; office-specific seller-side templates; two workflows; agent tool calling (not GUI automation); no external email sends; one-time commercial software; private source; no GPL/AGPL runtime dependencies; human review for consequential actions.
+**Fixed requirements** include a native universal SwiftUI app for macOS 13.0+, local storage, offline manual operation, original file integrity, office-specific seller-side templates and two workflows. Any future agent must use typed tools. Consequential actions require human review. External email sending and GPL/AGPL runtime dependencies are excluded. The commercial plan remains a one-time purchase with proprietary application code.
 
-**Validation items**: supported minimum macOS 26 point release / Xcode version; exact Swift package versions; minimum acceptable Mac RAM based on benchmark; Apple Foundation Models feature availability and multi-step quality; whether CoreXLSX handles sample spreadsheet layout; customer office template import edge cases; signature-page candidate accuracy; nature of licensing and legal review; user time-saved benchmarks; developer signing credentials; accessibility testing.
+**Validation items** include Ventura runtime on both architectures, build-host Xcode compatibility, exact Swift package versions and minimum RAM based on benchmarks. Also validate optional Apple Foundation Models availability and multi-step quality, CoreXLSX sample layouts, office template import edge cases, signature-page candidate accuracy, licensing and legal review, user time savings, developer signing credentials and accessibility.
 
 ## 15. Primary external references (checked 2026-11-20)
 
